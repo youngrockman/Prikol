@@ -1,0 +1,56 @@
+﻿<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        x:CompileBindings="False"
+        Icon="Images/icon.ico"
+        x:Class="DemkaVeliki.AddEditWindow"
+        Title="Окно редактирования/добавления товара">
+  
+    <DockPanel>
+        <StackPanel Orientation="Vertical" Margin="15" VerticalAlignment="Center" DockPanel.Dock="Left">
+            
+            <TextBlock Text="Id:" Name="IdText" IsVisible="False" Margin="2" HorizontalAlignment="Center"/>
+            <TextBox Text="{Binding ProductId}" Name="IdBox" IsEnabled="False" IsVisible="False" Margin="2" Width="200" HorizontalAlignment="Center"/>
+
+            <TextBlock Text="Артикул:" Margin="2" HorizontalAlignment="Center"/>
+            <TextBox Text="{Binding Article}" Name="ArticleBox" Margin="2" Width="200" HorizontalAlignment="Center"/>
+
+            <TextBlock Text="Наименование:" Margin="2" HorizontalAlignment="Center"/>
+            <TextBox Text="{Binding Title}" Name="TitleBox" Margin="2" Width="200" HorizontalAlignment="Center"/>
+
+            <TextBlock Text="Единица измерения:" Margin="2" HorizontalAlignment="Center"/>
+            <TextBox Text="{Binding Unit}" Name="UnitBox" Margin="2" Width="200" HorizontalAlignment="Center"/>
+
+            <TextBlock Text="Цена:" Margin="2" HorizontalAlignment="Center"/>
+            <TextBox Text="{Binding Cost}" Name="CostBox" Margin="2" Width="200" HorizontalAlignment="Center"/>
+
+            <TextBlock Text="Скидка:" Margin="2" HorizontalAlignment="Center"/>
+            <TextBox Text="{Binding Discount}" Name="DiscountBox" Margin="2" Width="200" HorizontalAlignment="Center"/>
+
+            <TextBlock Text="Количество на складе:" Margin="2" HorizontalAlignment="Center"/>
+            <TextBox Text="{Binding Countinstock}" Name="CountBox" Margin="2" Width="200" HorizontalAlignment="Center"/>
+
+            <TextBlock Text="Описание:" Margin="2" HorizontalAlignment="Center"/>
+            <TextBox Text="{Binding Description}" Name="DescriptionBox" Margin="2" Width="200" HorizontalAlignment="Center"/>
+
+            <ComboBox Name="CatBox" PlaceholderText="Категория" Margin="2" Width="200" HorizontalAlignment="Center"/>
+            <ComboBox Name="ManBox" PlaceholderText="Производитель" Margin="2" Width="200" HorizontalAlignment="Center"/>
+            <ComboBox Name="SupBox" PlaceholderText="Поставщик" Margin="2" Width="200" HorizontalAlignment="Center"/>
+            
+        </StackPanel>
+
+        <StackPanel DockPanel.Dock="Right" Margin="15" Orientation="Vertical" HorizontalAlignment="Center" VerticalAlignment="Center">
+            <Button Content="Назад" Margin="10" Width="150" Click="Back_Click"/>
+            <Button Content="Добавить картинку" Name="AddImageBut" Margin="10" Width="150" Click="AddImage_Click"/>
+            <Button Content="Добавить товар" Name="AddBut" IsVisible="False" Margin="10" Width="150" Click="AddBut_Click"/>
+            <Button Content="Изменить товар" Name="EditBut" IsVisible="False" Margin="10" Width="150" Click="EditBut_Click"/>
+            <Button Content="Удалить товар" Name="DelBut" IsVisible="False" Margin="10" Width="150" Click="DeleteBut_Click"/>
+        </StackPanel>
+
+        <Image Name="ImageBox" Width="300" Height="300" Margin="10" Stretch="Uniform"/>
+        
+    </DockPanel>
+
+</Window>

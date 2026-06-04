@@ -1,0 +1,35 @@
+﻿<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        x:CompileBindings="False"
+        Icon="Images/icon.ico"
+        x:Class="DemkaVeliki.AddEditOrderWindow"
+        Title="Окно редактирования/добавления заказа">
+
+    <StackPanel VerticalAlignment="Center" Orientation="Vertical" HorizontalAlignment="Center">
+
+        <TextBlock Text="Id заказа:" Name="IdText" IsVisible="False" Margin="1"/>
+        <TextBox IsEnabled="False" IsVisible="False" Text="{Binding OrderId}" Margin="1" Width="200" Name="IdBox"/>
+
+        <TextBlock Text="Артикул заказа:" Margin="1"/>
+        <TextBox Text="{Binding Article}" Margin="1" Width="200" Name="ArticleBox"/>
+
+        <TextBlock Text="Дата заказа:" Margin="1"/>
+        <DatePicker Name="OrderDatePicker" Width="300" Margin="1" />
+
+        <TextBlock Text="Дата выдачи:" Margin="1"/>
+        <DatePicker Name="DeliveryDatePicker" Width="300" Margin="1"/>
+
+        <ComboBox Name="StatBox" PlaceholderText="Статус заказа" Margin="1" Width="200"/>
+        <ComboBox Name="PointBox" PlaceholderText="Пункт выдачи" Margin="1" Width="200"/>
+
+        <Button Content="Назад" Margin="2" Click="Back_Click"/>
+        <Button IsVisible="False" Name="AddBut" Content="Добавить заказ" Margin="2" Click="AddBut_Click"/>
+        <Button IsVisible="False" Name="EditBut" Content="Изменить заказ" Margin="2" Click="EditBut_Click"/>
+        <Button IsVisible="False" Name="DelBut" Content="Удалить заказ" Margin="2" Click="DeleteBut_Click"/>
+
+    </StackPanel>
+
+</Window>

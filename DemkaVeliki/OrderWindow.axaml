@@ -1,0 +1,40 @@
+﻿<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        x:Class="DemkaVeliki.OrderWindow"
+        x:CompileBindings="False"
+        Icon="Images/icon.ico"
+        Title="Список заказов">
+ <DockPanel>
+
+      <StackPanel DockPanel.Dock="Bottom" HorizontalAlignment="Center" VerticalAlignment="Center" Orientation="Horizontal" Margin="2">
+           <Button Content="Назад" Click="Back_Click"></Button>
+           <Button Content="Добавить заказ" Click="Add_Click" Name="AddBut" IsVisible="False"></Button>
+       </StackPanel>
+
+      <ListBox IsEnabled="True" Name="OrdersBox" SelectionChanged="OrdersBox_SelectionChanged">
+          <ListBox.ItemTemplate>
+              <DataTemplate>
+                  <Border BorderBrush="Black" BorderThickness="2" Margin="2">
+                    <DockPanel>
+                        <Border BorderBrush="Black" BorderThickness="2" DockPanel.Dock="Right" Margin="2">
+                            <TextBlock Margin="2" VerticalAlignment="Center" Text="{Binding DeliveryDate,StringFormat='Дата выдачи: {0}'}"></TextBlock>
+                        </Border>
+
+                        <Border BorderBrush="Black" BorderThickness="2" Margin="2">
+                            <StackPanel>
+                                <TextBlock Margin="2" HorizontalAlignment="Left" Text="{Binding Article,StringFormat='Артикул заказа: {0}'}"></TextBlock>                            
+                                <TextBlock Margin="2" HorizontalAlignment="Left" Text="{Binding Status.StatusName,StringFormat='Статус заказа: {0}'}"></TextBlock>                            
+                                <TextBlock Margin="2" HorizontalAlignment="Left" Text="{Binding Point.PointName,StringFormat='Адрес пункта выдачи: {0}'}"></TextBlock>                            
+                                <TextBlock Margin="2" HorizontalAlignment="Left" Text="{Binding OrderDate,StringFormat='Дата заказа: {0}'}"></TextBlock>                                
+                            </StackPanel>
+                        </Border>
+                    </DockPanel>
+                  </Border>
+              </DataTemplate>
+          </ListBox.ItemTemplate>
+      </ListBox>
+  </DockPanel>
+</Window>

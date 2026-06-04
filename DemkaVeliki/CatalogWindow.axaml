@@ -1,0 +1,74 @@
+﻿<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        x:Class="DemkaVeliki.CatalogWindow"
+        Icon="Images/icon.ico"
+        x:CompileBindings="False"
+        Title="Каталог товаров">
+    <DockPanel>
+        <StackPanel HorizontalAlignment="Center" Orientation="Horizontal" VerticalAlignment="Center" DockPanel.Dock="Top">
+            <TextBlock HorizontalAlignment="Right" VerticalAlignment="Center" Name="NameBox" Margin="5"></TextBlock>
+            <Image Width="100" Height="100" Name="LogoBox"></Image>
+            <TextBox KeyUp="SearchBox_KeyUp" Watermark="Поиск..." Name="SearchBox" Margin="4" HorizontalAlignment="Center" VerticalAlignment="Center"></TextBox>
+            <ComboBox SelectionChanged="CountBox_SelectionChanged" PlaceholderText="По количеству" Name="CountBox" Margin="4" HorizontalAlignment="Center" VerticalAlignment="Center">
+                <ComboBoxItem>По возрастанию</ComboBoxItem>
+                <ComboBoxItem>По убыванию</ComboBoxItem>
+            </ComboBox>
+            <ComboBox SelectionChanged="CostBox_SelectionChanged" PlaceholderText="По цене" Name="CostBox" Margin="4" HorizontalAlignment="Center" VerticalAlignment="Center">
+                <ComboBoxItem>По возрастанию</ComboBoxItem>
+                <ComboBoxItem>По убыванию</ComboBoxItem>
+            </ComboBox>
+            <ComboBox SelectionChanged="DiscountBox_SelectionChanged" PlaceholderText="По скидке" Name="DiscountBox" Margin="4" HorizontalAlignment="Center" VerticalAlignment="Center">
+                <ComboBoxItem>По возрастанию</ComboBoxItem>
+                <ComboBoxItem>По убыванию</ComboBoxItem>
+            </ComboBox>
+            <ComboBox SelectionChanged="FilterBox_SelectionChanged" PlaceholderText="По диапазону" Name="FilterBox" Margin="4" HorizontalAlignment="Center" VerticalAlignment="Center">
+                <ComboBoxItem>Все диапазоны</ComboBoxItem>
+                <ComboBoxItem>0-11,99%</ComboBoxItem>
+                <ComboBoxItem>12-18,99%</ComboBoxItem>
+                <ComboBoxItem>19% и более</ComboBoxItem>
+            </ComboBox>
+        </StackPanel>
+
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center" DockPanel.Dock="Bottom">
+            <Button Content="Назад" Margin="5" Click="Back_Click"></Button>
+            <Button Content="Добавить товар" Name="AddBut" Click="AddBut_Click" Margin="5"></Button>
+            <Button Content="Заказы" Name="OrderBut" Click="OrderBut_Click" Margin="5"></Button>
+        </StackPanel>
+
+
+        <ListBox Name="ProductBox" SelectionChanged="ProductBox_SelectionChanged">
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <Border BorderBrush="Black" BorderThickness="2">
+                        <DockPanel>
+                            <Border Margin="3" DockPanel.Dock="Left" BorderBrush="Black" BorderThickness="2">
+                                <Image Name="ImageBox" Source="{Binding ParseImage}" Width="100" Height="100"></Image>
+                            </Border>
+
+                            <Border Margin="3" DockPanel.Dock="Right" BorderBrush="Black" BorderThickness="2">
+                                <TextBlock Text="{Binding Discount,StringFormat='Действующая скидка:{0}'}" HorizontalAlignment="Center" VerticalAlignment="Center"></TextBlock>
+                            </Border>
+
+                            <Border Margin="3" BorderBrush="Black" BorderThickness="2">
+                                <StackPanel Background="{Binding BackgroundDisc}">
+                                     <TextBlock Text="{Binding Category.CategoryName,StringFormat='Категория товара:{0}'}" Margin="2" HorizontalAlignment="Left" VerticalAlignment="Center"></TextBlock>      
+                                     <TextBlock Text="{Binding Title,StringFormat='Наименование:{0}'}" Margin="2" HorizontalAlignment="Left" VerticalAlignment="Center"></TextBlock>      
+                                     <TextBlock Text="{Binding Description,StringFormat='Описание товара:{0}'}" Margin="2" HorizontalAlignment="Left" VerticalAlignment="Center"></TextBlock>      
+                                     <TextBlock Text="{Binding Manufacturer.ManufacturerName,StringFormat='Производитель:{0}'}" Margin="2" HorizontalAlignment="Left" VerticalAlignment="Center"></TextBlock>      
+                                     <TextBlock Text="{Binding Supplier.SupplierName,StringFormat='Поставщики:{0}'}" Margin="2" HorizontalAlignment="Left" VerticalAlignment="Center"></TextBlock>      
+                                     <TextBlock Text="{Binding Cost,StringFormat='Цена:{0}'}" TextDecorations="Strikethrough" Foreground="Red" Margin="2" HorizontalAlignment="Left" VerticalAlignment="Center"></TextBlock>      
+                                     <TextBlock Text="{Binding Total,StringFormat='Цена со скидкой:{0}'}" Margin="2" HorizontalAlignment="Left" VerticalAlignment="Center"></TextBlock>      
+                                     <TextBlock Text="{Binding Unit,StringFormat='Единица измерения:{0}'}" Margin="2" HorizontalAlignment="Left" VerticalAlignment="Center"></TextBlock>      
+                                     <TextBlock Background="{Binding CountNull}" Text="{Binding Countinstock,StringFormat='Количество:{0}'}" Margin="2" HorizontalAlignment="Left" VerticalAlignment="Center"></TextBlock>      
+                                </StackPanel>
+                            </Border>
+                        </DockPanel>
+                    </Border>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+    </DockPanel>
+</Window>
